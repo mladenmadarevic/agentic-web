@@ -1,0 +1,7 @@
+.container { inline-size: min(var(--container), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+.section { padding-block: var(--space-section); }
+.stack { display: grid; gap: var(--space-4); }
+.prose { max-inline-size: 70ch; }
+
+.grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:var(--space-6);}
+.cluster {display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4);}

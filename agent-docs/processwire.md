@@ -1,0 +1,3 @@
+# Processwire
+
+Use installed ProcessWire version and existing site conventions. Plan fields, templates, page tree, permissions, language fields and reusable components in project/technical.md before schema changes. Keep presentation in site/templates and shared assets in project-appropriate locations. Use ProcessWire APIs, escape output for its context, validate input, enforce CSRF and permissions for forms. Never edit core or commit credentials, database dumps or private files. Preserve production CMS text and IDs; no destructive field/template changes without backup and explicit approval. Test unpublished/private pages, language routing, editor workflows and redirects on staging. Scaffold is not an installed CMS.

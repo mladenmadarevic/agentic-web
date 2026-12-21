@@ -1,0 +1,3 @@
+# Copywriting
+
+Start from approved brief and sitemap. Define one purpose, audience, promise, proof and CTA per page. Write section outline before full copy; use specific benefits and customer language, not generic superlatives. Offer 2–3 headline options with rationale when useful. Never invent claims, reviews, figures or guarantees. Use natural Croatian or English, not literal translations; avoid formulaic AI phrasing, excessive punctuation and keyword stuffing. Provide headings, body, CTA, metadata and image needs in project/content.md. Flag missing evidence. Obtain approval before treating copy as final; preserve approved CMS text unless explicitly asked to change it.

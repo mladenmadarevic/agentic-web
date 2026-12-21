@@ -1,0 +1,5 @@
+[data-gallery] {display:grid;grid-template-columns:repeat(var(--gallery-columns,2),minmax(0,1fr));gap:var(--space-4,1rem);}
+[data-gallery="three"] {--gallery-columns:3;}
+[data-gallery] img {display:block;width:100%;height:auto;}
+@media(max-width:40rem){[data-gallery]{grid-template-columns:1fr;}}
+[data-scroll-locked] {overflow:hidden;}

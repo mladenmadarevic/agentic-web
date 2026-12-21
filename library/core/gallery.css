@@ -1,0 +1,10 @@
+.gallery {--slide: min(90%,60rem);--gap: 1rem}
+.gallery__stage {position:relative;overflow:clip;aspect-ratio:var(--ratio, 16 / 9)}
+.gallery__stage { display: flex; inline-size: 100%; column-gap: var(--gap); }
+.gallery__stage:not(.is-ready) { overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; touch-action: auto; }
+.gallery__stage:not(.is-ready) .gallery__slide { position: static; visibility: visible; flex: 0 0 var(--slide); block-size: 100%; scroll-snap-align: center; }
+.gallery__stage:not(.is-ready) .gallery__slide:first-child { margin-inline-start: calc((100% - var(--slide)) / 2); }
+.gallery__stage:not(.is-ready) .gallery__slide:not(:has(~ .gallery__slide)) { margin-inline-end: calc((100% - var(--slide)) / 2); }
+.gallery__stage.is-ready .gallery__slide {position:absolute;inset-block:0;inset-inline-start:calc((100% - var(--slide))/2);inline-size:var(--slide)}
+.gallery__slide img{inline-size:100%;block-size:100%;object-fit:cover}
+[data-controls]:not([hidden]){position:absolute;inset-inline-start:5%;inset-block-end:1rem}

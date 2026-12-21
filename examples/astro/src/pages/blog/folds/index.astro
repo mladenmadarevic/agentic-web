@@ -1,0 +1,14 @@
+---
+import Layout from '../../../Layout.astro';
+---
+<Layout title="Folds" description="Two paper studies in contrasting colours." article>
+<p>A diagonal crease divides each sheet into two triangles.</p>
+<div data-gallery>{['blue','orange'].map(color=><a href={'/'+color+'.svg'} data-pswp-width="400" data-pswp-height="300"><img src={'/'+color+'.svg'} alt={color+' paper fold'} width="400" height="300"/></a>)}</div>
+</Layout>
+<style>img{max-width:100%;height:auto}</style>
+<script>
+ import {mountArticleGallery} from '../../../../library/gallery/index.js';
+ import PhotoSwipeLightbox from 'photoswipe/lightbox';
+ import 'photoswipe/style.css';
+ mountArticleGallery(document.querySelector('main'),{PhotoSwipeLightbox,pswpModule:()=>import('photoswipe')});
+</script>

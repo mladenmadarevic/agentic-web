@@ -1,0 +1,7 @@
+# Design intake — design-first
+Start with the exact source URL/frame/version and ask whether it is approved or draft. Record desktop/mobile coverage, asset rights and missing source access in project/intake.md. Read figma.md before accessing design tools.
+1. Ask only unresolved questions: purpose, audience, conversion, language, pages, booking/contact behavior, CMS needs and scope. Populate brief/config; distinguish supplied facts from assumptions. For hospitality distinguish a demo booking UI from a real reservation/payment service; never imply live availability without integration.
+2. Inventory sections and visible copy in content.md; map pages and links in sitemap.md; record SEO research gaps rather than fabricate data. Preserve copy verbatim unless edits are approved.
+3. Describe observed composition, image treatment, type, color and intended perception in direction.md. Label inferred rationale and ask the designer to confirm it. Do not force two new concepts.
+4. Use extraction and component playbooks. Identify responsive gaps, accessibility conflicts, missing assets and unresolved interactions. Offer alternatives only for gaps; do not silently redesign.
+5. Prepare technical.md with stack, architecture, component mapping, responsive approach, dependencies and testing. Present a concise review including evidence, unresolved decisions and implementation sequence. Record explicit approval in status.md before production code. If only homepage is in scope, defer remaining pages with rationale.

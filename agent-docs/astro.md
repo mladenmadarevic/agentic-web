@@ -1,0 +1,3 @@
+# Astro
+
+For static sites use Astro layouts, components, pages and static output by default. Keep scripts vanilla; avoid hydration/framework integrations unless required and approved. Inspect installed Astro version and official documentation before selecting APIs. Use content collections for structured repeated content where appropriate. Plan URL paths, localization, assets, metadata and sitemap; avoid duplicate routes. Keep secrets server-only. Run package manager install only when approved or necessary for agreed setup, then build and preview; report actual results. Starter is a scaffold, not a version-pinned Astro installation.

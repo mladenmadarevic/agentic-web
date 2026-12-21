@@ -1,0 +1,25 @@
+:root {
+  /* Neutral placeholders: replace with approved project tokens. */
+  --color-bg: #fff;
+  --color-text: #181818;
+  --color-accent: #174b93;
+  --color-focus: #174b93;
+  --font-body: system-ui, sans-serif;
+  --text-body: 1rem;
+  --text-display: clamp(2rem, 1.5rem + 2.5vw, 4rem);
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-section: clamp(3rem, 2rem + 4vw, 7rem);
+  --container: 75rem;
+  --gutter: clamp(1rem, 3vw, 2rem);
+}
+
+:root {
+  --motion-feedback: 160ms;
+  --motion-ease: cubic-bezier(.2,.7,.2,1);
+  --color-surface: var(--color-bg);
+  --text-heading: clamp(1.5rem, 1.25rem + 1vw, 2.5rem);
+}

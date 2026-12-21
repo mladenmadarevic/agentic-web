@@ -1,0 +1,5 @@
+# Qa
+
+Create explicit checklist with URL, viewport/browser, expected result, actual result and evidence. Run build/lint if configured, inspect console and network, test navigation, forms, errors, keyboard, focus, reduced motion and responsive layouts (e.g. 320/768/1440 px plus content breakpoints). Compare screenshots to approved design. Use Playwright/axe if available; automated checks do not prove accessibility. Test real devices where possible. Measure LCP, INP and CLS using available lab/field data; distinguish lab proxies from field data. Optimize images, fonts, caching and JS based on evidence. Record passed/failed/not run and severity. Block release on critical bugs, security/data loss or broken primary conversion; obtain acceptance for remaining issues.
+
+Read temporal-qa.md for actual motion playback and geometry. Record per-page approval separately from test results. Test shared component changes on previously approved routes. Blog galleries require lightbox checks. Never imply full accessibility or engine coverage from Chromium results.

@@ -1,0 +1,11 @@
+{
+    "private":  true,
+    "type":  "module",
+    "scripts":  {
+                    "build":  "astro build"
+                },
+    "dependencies":  {
+                         "astro":  "7.3.8",
+                         "photoswipe":  "5.4.4"
+                     }
+}

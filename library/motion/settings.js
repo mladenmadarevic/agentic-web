@@ -1,0 +1,30 @@
+export const motionSettings = {
+  marquee: { pixelsPerSecond: 36 },
+  text: {
+    duration: 1.15, mobileDuration: 0.95, ease: 'power3.out', travel: 110,
+    linesStagger: 0.14, wordsStagger: 0.1, charsStagger: 0.035, maxStagger: 0.5,
+    start: 'top 82%', mobileStart: 'top 85%', visibleThreshold: 0.82, mobileThreshold: 0.85,
+    heroDelay: 0.15, supportingDelay: 0.3, fontWait: 1800,
+  },
+  reveals: {
+    duration: 0.6, mobileDuration: 0.45, imageDuration: 1.35, mobileImageDuration: 1.05,
+    distance: 12, tabletDistance: 8, mobileDistance: 6,
+    ease: 'power2.out', imageEase: 'power2.inOut',
+    stagger: 0.07, lineStagger: 0.08, mobileLineStagger: 0.04,
+    start: 'top 88%', mobileStart: 'top 92%',
+    mobileMaxWidth: 767, tabletMaxWidth: 1023,
+  },
+  faq: { duration: 0.45 },
+  navigation: { duration: 0.2, distance: -4, ease: 'power2.out', maxWidth: 900, contentDelay: 0.12, separatorDelay: 0.08, actionsDelay: 0.24 },
+  scaleReveal: {
+    initialScale: 0.7,
+    mobileInitialScale: 0.9,
+    mobileMaxWidth: 767,
+    finalScale: 1,
+    start: 'top bottom',
+    end: 'center center',
+    scrub: true,
+    ease: 'none',
+    transformOrigin: 'center center',
+  },
+};

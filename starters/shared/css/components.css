@@ -1,0 +1,2 @@
+.skip-link { position: absolute; inset-block-start: 1rem; inset-inline-start: 1rem; transform: translateY(-200%); background: var(--color-bg); padding: var(--space-2); z-index: 10; }
+.skip-link:focus { transform: none; }

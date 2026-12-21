@@ -1,0 +1,25 @@
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+<IfModule mod_mime.c>
+ AddType image/webp .webp
+ AddType video/mp4 .mp4
+ AddType video/webm .webm
+ AddType font/ttf .ttf
+ AddType text/javascript .js
+</IfModule>
+<IfModule mod_headers.c>
+ Header always set X-Robots-Tag "noindex, nofollow"
+ <FilesMatch "\.(html|txt)$">
+  Header set Cache-Control "no-cache"
+ </FilesMatch>
+ <FilesMatch "\.(js|css)$">
+  Header set Cache-Control "public, max-age=3600"
+ </FilesMatch>
+ <FilesMatch "\.(ttf|webp|jpg|png|svg|webm|mp4)$">
+  Header set Cache-Control "public, max-age=604800"
+ </FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+ AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript image/svg+xml font/ttf
+</IfModule>
+

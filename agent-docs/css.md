@@ -1,0 +1,3 @@
+# Css
+
+Use native CSS, custom properties, Grid and Flexbox. Keep reset, tokens, base, layout, components and utilities distinct. Prefer low specificity and scoped BEM selectors; use explicit .block__element selectors, not Sass-style &__element concatenation. Native nesting only where browser targets support it. Use logical properties, gap, minmax(0,1fr), min() and clamp() where useful. Mobile-first when practical; choose breakpoints by content. Never hide overflow as a substitute for fixing layout. Avoid !important except documented third-party overrides. Test long content, zoom and small widths. No fixed design values from the starter without checking direction.

@@ -1,0 +1,5 @@
+body { background: var(--color-bg); color: var(--color-text); font: var(--text-body)/1.6 var(--font-body); }
+h1 { font-size: var(--text-display); line-height: 1.1; }
+a { color: var(--color-accent); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

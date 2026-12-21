@@ -1,0 +1,3 @@
+# Art Direction
+
+Translate business positioning into visual strategy before opening UI. Define audience scene, desired perception and 3 visual principles, each linked to a business/user need. Gather references with source and explain what to borrow (composition, type, photography, rhythm), not copy. Develop two genuinely distinct concepts: narrative, typography, palette roles, image treatment, layout, motion and trade-offs. Recommend one with rationale and record rejected alternatives. Validate contrast, asset availability and suitability across mobile and desktop. Save project/direction.md and wait for approval. Human may override any aesthetic default.

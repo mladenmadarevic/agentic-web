@@ -1,0 +1,11 @@
+{
+  "enabled": false,
+  "repository": "OWNER/REPOSITORY",
+  "origin": "https://demo.example.org",
+  "hostDirectory": "public_html/DEMO-SUBFOLDER",
+  "policy": "demo-noindex",
+  "routes": ["/"],
+  "missingRoutes": ["/sitemap.xml", "/missing-release-smoke/"],
+  "assetRoots": ["assets", "_astro"],
+  "extraFiles": []
+}

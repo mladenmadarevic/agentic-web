@@ -1,0 +1,2 @@
+.motion-text-line-mask { overflow-clip-margin: .2em; }
+@media (prefers-reduced-motion: reduce) { [data-motion] { scroll-behavior: auto; } }

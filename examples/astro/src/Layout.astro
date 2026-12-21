@@ -1,0 +1,7 @@
+---
+import {seo} from '../library/core/content.mjs';
+const {title,description,article}=Astro.props;
+const head=seo({title,description,article,path:Astro.url.pathname,lang:'en'},[],{origin:'https://paper.example'});
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><Fragment set:html={head}/></head>
+<body><nav><a href="/">Paper Lab</a> ? <a href="/blog/">Journal</a></nav><main><h1>{title}</h1><slot/></main></body></html>

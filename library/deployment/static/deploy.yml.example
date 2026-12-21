@@ -1,0 +1,94 @@
+name: Static demo release
+run-name: ${{ inputs.operation }} · ${{ github.sha }}
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        options: [validate, deploy, rollback, check]
+        default: validate
+        required: true
+      rollback_sha:
+        type: string
+        description: Full previously live-verified production commit SHA
+      verify_live:
+        type: boolean
+        default: true
+        description: Disable only for the first production branch bootstrap
+permissions:
+  contents: read
+concurrency:
+  group: static-demo-production
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && (inputs.operation == 'validate' || inputs.operation == 'deploy')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Validate config and build/QA
+        run: |
+          python3 scripts/release/release.py preflight
+          bash scripts/release/build-and-qa.sh
+          python3 scripts/release/release.py pack dist "$RUNNER_TEMP/static-release.zip"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: static-release
+          path: ${{ runner.temp }}/static-release.zip
+          retention-days: 30
+          if-no-files-found: error
+  publish:
+    if: github.ref == 'refs/heads/main' && inputs.operation == 'deploy'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v8
+        with:
+          name: static-release
+          path: ${{ runner.temp }}/artifact
+      - env:
+          VERIFY_LIVE: ${{ inputs.verify_live }}
+        run: bash scripts/release/publish.sh deploy "$RUNNER_TEMP/artifact/static-release.zip"
+  rollback:
+    if: github.ref == 'refs/heads/main' && inputs.operation == 'rollback'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Restore approved production ancestor
+        env:
+          ROLLBACK_SHA: ${{ inputs.rollback_sha }}
+          VERIFY_LIVE: ${{ inputs.verify_live }}
+        run: bash scripts/release/publish.sh rollback "$ROLLBACK_SHA"
+  live-check:
+    if: always() && github.ref == 'refs/heads/main' && (inputs.operation == 'check' || (inputs.verify_live && (needs.publish.result == 'success' || needs.rollback.result == 'success')))
+    needs: [publish, rollback]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Confirm live release and demo policy
+        env:
+          EXPECTED_RUN: ${{ github.run_id }}
+          CHECK_ONLY: ${{ inputs.operation == 'check' }}
+          RELEASE_OPERATION: ${{ inputs.operation }}
+        run: python3 scripts/release/release.py smoke
