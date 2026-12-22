@@ -46,9 +46,9 @@ Read the [architecture](ARCHITECTURE.md), [workflow](agent-docs/workflow.md), [o
 
 [AdminPageTree](optional/README.md) is a separate ProcessWire module. The framework uses the native Pages screen and ships no module code or installer.
 
-## Acknowledgement
+## Acknowledgements
 
-Thank you to Kevin Geary for the initial inspiration through [Gearyco Agentic Web Design](https://github.com/kevingeary/gearyco-agentic-web-design).
+The initial exploration of agentic web design was inspired by [Kevin Geary's work](https://github.com/kevingeary/gearyco-agentic-web-design). This framework has since evolved into a custom workflow built around Vanilla HTML, CSS, JavaScript, GSAP, Astro and ProcessWire.
 
 ## Licence
 
